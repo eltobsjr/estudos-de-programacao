@@ -5,7 +5,23 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import br.edu.ifpi.JPAUtil;
 
+/**
+ * Singleton Pattern - Garante uma única instância de EnderecoDAO
+ */
 public class EnderecoDAO {
+    private static EnderecoDAO instance;
+    
+    // Construtor privado para evitar instanciação externa
+    private EnderecoDAO() {
+    }
+    
+    // Método Singleton thread-safe (Lazy Initialization)
+    public static synchronized EnderecoDAO getInstance() {
+        if (instance == null) {
+            instance = new EnderecoDAO();
+        }
+        return instance;
+    }
     public void salvar(Endereco endereco) {
         EntityManager em = JPAUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();

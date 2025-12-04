@@ -7,7 +7,23 @@ import jakarta.persistence.TypedQuery;
 import java.util.List;
 import br.edu.ifpi.JPAUtil;
 
+/**
+ * Singleton Pattern - Garante uma única instância de ImovelDAO
+ */
 public class ImovelDAO {
+    private static ImovelDAO instance;
+    
+    // Construtor privado para evitar instanciação externa
+    private ImovelDAO() {
+    }
+    
+    // Método Singleton thread-safe (Lazy Initialization)
+    public static synchronized ImovelDAO getInstance() {
+        if (instance == null) {
+            instance = new ImovelDAO();
+        }
+        return instance;
+    }
     public void salvar(Imovel imovel) {
         EntityManager em = JPAUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();

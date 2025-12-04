@@ -8,7 +8,23 @@ import jakarta.persistence.TypedQuery;
 import jakarta.persistence.NoResultException;
 import br.edu.ifpi.JPAUtil;
 
+/**
+ * Singleton Pattern - Garante uma única instância de ClienteDAO
+ */
 public class ClienteDAO {
+    private static ClienteDAO instance;
+    
+    // Construtor privado para evitar instanciação externa
+    private ClienteDAO() {
+    }
+    
+    // Método Singleton thread-safe (Lazy Initialization)
+    public static synchronized ClienteDAO getInstance() {
+        if (instance == null) {
+            instance = new ClienteDAO();
+        }
+        return instance;
+    }
     public java.util.List<Cliente> listarTodos() {
         EntityManager em = JPAUtil.getEntityManager();
         try {

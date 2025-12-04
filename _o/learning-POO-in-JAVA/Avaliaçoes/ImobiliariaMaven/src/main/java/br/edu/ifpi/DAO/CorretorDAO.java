@@ -8,7 +8,23 @@ import jakarta.persistence.TypedQuery;
 import jakarta.persistence.NoResultException;
 import br.edu.ifpi.JPAUtil;
 
+/**
+ * Singleton Pattern - Garante uma única instância de CorretorDAO
+ */
 public class CorretorDAO {
+    private static CorretorDAO instance;
+    
+    // Construtor privado para evitar instanciação externa
+    private CorretorDAO() {
+    }
+    
+    // Método Singleton thread-safe (Lazy Initialization)
+    public static synchronized CorretorDAO getInstance() {
+        if (instance == null) {
+            instance = new CorretorDAO();
+        }
+        return instance;
+    }
     public java.util.List<Corretor> listarTodos() {
         EntityManager em = JPAUtil.getEntityManager();
         try {

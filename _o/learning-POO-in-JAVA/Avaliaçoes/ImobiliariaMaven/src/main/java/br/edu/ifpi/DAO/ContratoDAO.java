@@ -7,7 +7,23 @@ import java.util.List;
 import jakarta.persistence.TypedQuery;
 import br.edu.ifpi.JPAUtil;
 
+/**
+ * Singleton Pattern - Garante uma única instância de ContratoDAO
+ */
 public class ContratoDAO {
+    private static ContratoDAO instance;
+    
+    // Construtor privado para evitar instanciação externa
+    private ContratoDAO() {
+    }
+    
+    // Método Singleton thread-safe (Lazy Initialization)
+    public static synchronized ContratoDAO getInstance() {
+        if (instance == null) {
+            instance = new ContratoDAO();
+        }
+        return instance;
+    }
     public void salvar(Contrato contrato) {
         EntityManager em = JPAUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();

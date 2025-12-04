@@ -17,12 +17,12 @@ public class Main {
     private static final String CYAN = "\u001B[36m";
     private static final String WHITE_BOLD = "\u001B[1;37m";
     
-    // DAOs
-    private static final ClienteDAO clienteDAO = new ClienteDAO();
-    private static final CorretorDAO corretorDAO = new CorretorDAO();
-    private static final EnderecoDAO enderecoDAO = new EnderecoDAO();
-    private static final ImovelDAO imovelDAO = new ImovelDAO();
-    private static final ContratoDAO contratoDAO = new ContratoDAO();
+    // DAOs - Usando Singleton Pattern
+    private static final ClienteDAO clienteDAO = ClienteDAO.getInstance();
+    private static final CorretorDAO corretorDAO = CorretorDAO.getInstance();
+    private static final EnderecoDAO enderecoDAO = EnderecoDAO.getInstance();
+    private static final ImovelDAO imovelDAO = ImovelDAO.getInstance();
+    private static final ContratoDAO contratoDAO = ContratoDAO.getInstance();
     
     private static final Scanner scanner = new Scanner(System.in);
 
