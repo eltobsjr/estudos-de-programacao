@@ -58,8 +58,7 @@ def mostrar_passos(decimal, n_bits):
 def teste(decimal, n_bits):
     max_val =  (2 ** (n_bits - 1)) - 1
     min_val = -(2 ** (n_bits - 1))
-    print(f"
-Teste: {decimal} em {n_bits} bits  (intervalo: [{min_val}, {max_val}])")
+    print(f"\nTeste: {decimal} em {n_bits} bits  (intervalo: [{min_val}, {max_val}])")
 
     binario, overflow = decimal_para_c2(decimal, n_bits)
 

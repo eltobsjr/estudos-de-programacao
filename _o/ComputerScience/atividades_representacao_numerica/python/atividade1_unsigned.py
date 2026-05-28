@@ -30,8 +30,7 @@ def binario_para_decimal(binario):
 
 def teste(decimal, n_bits):
     max_val = (2 ** n_bits) - 1
-    print(f"
-Teste: {decimal} em {n_bits} bits  (max representavel: {max_val})")
+    print(f"\nTeste: {decimal} em {n_bits} bits  (max representavel: {max_val})")
 
     binario, overflow = decimal_para_binario(decimal, n_bits)
 
