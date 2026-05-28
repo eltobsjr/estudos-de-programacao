@@ -1,0 +1,210 @@
+{ ============================================================
+  ATIVIDADE 3 - COMPLEMENTO DE 2 (Two's Complement)
+  ============================================================
+  - Conversão Decimal <-> Binário usando palavras de n bits
+  - Negativo: inverte todos os bits e soma 1
+  - Detecção de Overflow positivo E negativo
+  - 4 casos de teste
+  ============================================================ }
+
+{ -------------------------------------------------------
+  FUNÇÃO decimal_para_c2
+  Entrada : decimal (INTEIRO), n_bits (INTEIRO)
+  Saída   : binario (TEXTO), overflow (INTEIRO)
+              overflow =  0 → sem overflow
+              overflow =  1 → overflow positivo
+              overflow = -1 → overflow negativo
+  Para negativos: C2(x) = NÃO_BITS(|x|) + 1
+  ------------------------------------------------------- }
+FUNÇÃO decimal_para_c2(decimal: INTEIRO; n_bits: INTEIRO):
+        RETORNA (binario: TEXTO, overflow: INTEIRO)
+
+VARIÁVEIS
+    max_val  : INTEIRO
+    min_val  : INTEIRO
+    overflow : INTEIRO
+    mascara  : INTEIRO_SEM_SINAL
+    valor    : INTEIRO_SEM_SINAL
+    i        : INTEIRO
+
+INÍCIO
+    max_val  <- (2 ^ (n_bits - 1)) - 1
+    min_val  <- -(2 ^ (n_bits - 1))
+    overflow <- 0
+
+    SE decimal > max_val ENTÃO
+        overflow <- 1
+    SENÃO SE decimal < min_val ENTÃO
+        overflow <- -1
+    FIM_SE
+
+    { Máscara de n bits — trunca automaticamente (wraparound) }
+    mascara <- (2 ^ n_bits) - 1
+    valor   <- decimal E mascara            { operação E bit a bit }
+
+    { Converte valor para n bits }
+    PARA i DE (n_bits - 1) ATÉ 0 FAÇA
+        SE (valor DESLOCAMENTO_DIREITA i) E 1 = 1 ENTÃO
+            binario[n_bits - 1 - i] <- '1'
+        SENÃO
+            binario[n_bits - 1 - i] <- '0'
+        FIM_SE
+    FIM_PARA
+
+    RETORNE (binario, overflow)
+FIM_FUNÇÃO
+
+
+{ -------------------------------------------------------
+  FUNÇÃO c2_para_decimal
+  Entrada : binario (TEXTO)
+  Saída   : resultado (INTEIRO)
+  Extensão de sinal: se MSB = 1 → número negativo
+  ------------------------------------------------------- }
+FUNÇÃO c2_para_decimal(binario: TEXTO): RETORNA INTEIRO
+
+VARIÁVEIS
+    n_bits : INTEIRO
+    valor  : INTEIRO_SEM_SINAL
+    i      : INTEIRO
+
+INÍCIO
+    n_bits <- COMPRIMENTO(binario)
+    valor  <- 0
+
+    PARA i DE 0 ATÉ (n_bits - 1) FAÇA
+        valor <- valor * 2 + (binario[i] - '0')
+    FIM_PARA
+
+    { Se MSB = 1, o número é negativo → extensão de sinal }
+    SE binario[0] = '1' ENTÃO
+        valor <- valor - (2 ^ n_bits)
+    FIM_SE
+
+    RETORNE valor
+FIM_FUNÇÃO
+
+
+{ -------------------------------------------------------
+  PROCEDIMENTO mostrar_passos_negativo
+  Entrada : decimal (INTEIRO), n_bits (INTEIRO)
+  Mostra os 3 passos do Complemento de 2 para negativos
+  ------------------------------------------------------- }
+PROCEDIMENTO mostrar_passos_negativo(decimal: INTEIRO; n_bits: INTEIRO)
+
+VARIÁVEIS
+    magnitude : INTEIRO
+    passo1    : TEXTO      { |decimal| em binário }
+    passo2    : TEXTO      { bits invertidos }
+    passo3    : TEXTO      { resultado final C2 }
+    overflow  : INTEIRO
+    i         : INTEIRO
+    mascara   : INTEIRO_SEM_SINAL
+    val       : INTEIRO_SEM_SINAL
+
+INÍCIO
+    SE decimal >= 0 ENTÃO
+        RETORNE                 { só aplica para negativos }
+    FIM_SE
+
+    magnitude <- -decimal
+
+    { Passo 1: magnitude em binário }
+    mascara <- (2 ^ n_bits) - 1
+    val     <- magnitude E mascara
+
+    PARA i DE (n_bits - 1) ATÉ 0 FAÇA
+        SE (val DESLOCAMENTO_DIREITA i) E 1 = 1 ENTÃO
+            passo1[n_bits - 1 - i] <- '1'
+        SENÃO
+            passo1[n_bits - 1 - i] <- '0'
+        FIM_SE
+    FIM_PARA
+
+    { Passo 2: inverte todos os bits }
+    PARA i DE 0 ATÉ (n_bits - 1) FAÇA
+        SE passo1[i] = '0' ENTÃO
+            passo2[i] <- '1'
+        SENÃO
+            passo2[i] <- '0'
+        FIM_SE
+    FIM_PARA
+
+    { Passo 3: soma 1 → resultado final C2 }
+    (passo3, overflow) <- decimal_para_c2(decimal, n_bits)
+
+    ESCREVA "│  [Passo 1] |", magnitude, "| em binário : ", passo1
+    ESCREVA "│  [Passo 2] Inverte bits    : ", passo2
+    ESCREVA "│  [Passo 3] Soma 1 (C2)     : ", passo3
+FIM_PROCEDIMENTO
+
+
+{ -------------------------------------------------------
+  PROCEDIMENTO teste
+  Entrada : decimal (INTEIRO), n_bits (INTEIRO)
+  ------------------------------------------------------- }
+PROCEDIMENTO teste(decimal: INTEIRO; n_bits: INTEIRO)
+
+VARIÁVEIS
+    max_val  : INTEIRO
+    min_val  : INTEIRO
+    binario  : TEXTO
+    overflow : INTEIRO
+
+INÍCIO
+    max_val <- (2 ^ (n_bits - 1)) - 1
+    min_val <- -(2 ^ (n_bits - 1))
+
+    ESCREVA "┌─────────────────────────────────────────────┐"
+    ESCREVA "│ Teste: ", decimal, "  |  ", n_bits, " bits  (Complemento de 2)"
+    ESCREVA "│ Intervalo: [", min_val, ", ", max_val, "]"
+
+    (binario, overflow) <- decimal_para_c2(decimal, n_bits)
+
+    SE overflow > 0 ENTÃO
+        ESCREVA "│ *** OVERFLOW POSITIVO detectado! ***"
+        ESCREVA "│ Valor original   : ", decimal, "  (excede +", max_val, ")"
+        ESCREVA "│ Bits em C2       : ", binario
+        ESCREVA "│ Interpretação C2 : ", c2_para_decimal(binario), "  (wrapping)"
+    SENÃO SE overflow < 0 ENTÃO
+        ESCREVA "│ *** OVERFLOW NEGATIVO detectado! ***"
+        ESCREVA "│ Valor original   : ", decimal, "  (excede ", min_val, ")"
+        ESCREVA "│ Bits em C2       : ", binario
+        ESCREVA "│ Interpretação C2 : ", c2_para_decimal(binario), "  (wrapping)"
+    SENÃO
+        ESCREVA "│ Decimal -> C2 : ", decimal, "  ->  ", binario
+        SE decimal < 0 ENTÃO
+            mostrar_passos_negativo(decimal, n_bits)
+        FIM_SE
+        ESCREVA "│ C2 -> Decimal : ", binario, "  ->  ", c2_para_decimal(binario)
+        ESCREVA "│ Sem overflow."
+    FIM_SE
+
+    ESCREVA "└─────────────────────────────────────────────┘"
+FIM_PROCEDIMENTO
+
+
+{ -------------------------------------------------------
+  ALGORITMO PRINCIPAL
+  ------------------------------------------------------- }
+ALGORITMO Atividade3_Complemento2
+
+INÍCIO
+    ESCREVA "╔══════════════════════════════════════════════╗"
+    ESCREVA "║    ATIVIDADE 3 — COMPLEMENTO DE 2            ║"
+    ESCREVA "║    Decimal <-> Binário  |  n bits            ║"
+    ESCREVA "╚══════════════════════════════════════════════╝"
+
+    { Caso 1: positivo sem overflow — 8 bits }
+    teste(42, 8)
+
+    { Caso 2: negativo sem overflow — mostra os 3 passos do C2 }
+    teste(-42, 8)
+
+    { Caso 3: overflow positivo — 200 > 127 em 8 bits }
+    teste(200, 8)
+
+    { Caso 4: overflow negativo — -200 < -128 em 8 bits }
+    teste(-200, 8)
+
+FIM_ALGORITMO
