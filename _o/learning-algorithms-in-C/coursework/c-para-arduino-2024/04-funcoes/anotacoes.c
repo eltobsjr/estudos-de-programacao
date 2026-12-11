@@ -1,5 +1,5 @@
 #include <stdio.h> // Inclui a biblioteca padrão de entrada e saída para usar funções como printf.
-#include "mylibraly.h" // a do professor nao funciona, a minha sim
+#include "mylibrary.h" // a do professor nao funciona, a minha sim
 
 int main()
 {

@@ -6,6 +6,7 @@ Repositorio de exercicios e exemplos em C, organizado para estudo rapido, navega
 
 - examples/: exemplos curtos e diretos (scripts isolados).
 - activities/: listas de atividades por numero, com codigo, fluxogramas e descritivos.
+- coursework/: disciplinas ja concluidas, uma pasta por disciplina.
 - docs/: guias de configuracao e uso do VS Code.
 
 ## Estrutura detalhada
@@ -30,6 +31,10 @@ Dentro de cada atividade:
 - fluxogramas/: imagens dos fluxos.
 - descritivo/: passo a passo textual das questoes.
 
+### coursework/
+
+- [c-para-arduino-2024/](coursework/c-para-arduino-2024/): operadores, decisao, repeticao e funcoes.
+
 ## Guias
 
 - Linux: docs/como-programar-c-no-vscode-linux.md
@@ -44,19 +49,8 @@ Dentro de cada atividade:
 
 ```
 learning-algorithms-in-C
-├─ README.md
-├─ activities
-│  └─ atividade-01...x
-│     └─ recursos
-│        ├─ descritivo
-│        └─ fluxogramas
-│           
-│           
-├─ docs
-│  ├─ como-programar-c-no-vscode-linux.md
-│  ├─ como-programar-c-no-vscode-windows.md
-│  └─ como-programar-c-no-vscode.md
-└─ examples
-   
-
+├─ activities/     listas de atividades em andamento
+├─ coursework/     disciplinas concluidas
+├─ docs/           guias do VS Code
+└─ examples/       exemplos isolados
 ```
