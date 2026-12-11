@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>primeiro script</title>
+    <style>
+        body {
+            background-color: skyblue;
+            color: black;
+            font-family: Arial, sans-serif;
+        }
+        img{
+            width: 100%;
+            height: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Meu segundo script em JS</h1>
+    <ol>
+        <li>Este é um script simples em JavaScript que é executado quando a página HTML é carregada.</li>
+        <li>O script começa com a função window.alert(), que exibe uma caixa de diálogo com uma mensagem para o usuário. A mensagem é "Olá, mundo!, este é o meu primeiro script em JS! Ele usa a função window.alert() para mostrar uma mensagem na tela!"</li>
+        <li>Em seguida, a função window.prompt() é usada para solicitar ao usuário que insira seu nome. O valor inserido pelo usuário é armazenado na variável name.</li>
+        <li>A função window.alert() é usada novamente para saudar o usuário pelo nome e dar as boas-vindas ao script.</li>
+        <li>Depois disso, a função confirm() é usada para perguntar ao usuário se ele gostaria de ver o código-fonte do script.</li>
+        <li>Se o usuário clicar em "OK", uma nova janela ou aba será aberta com o código-fonte da página atual, graças à função window.open().</li>
+        <li>Se o usuário clicar em "Cancelar", uma mensagem de despedida será exibida e a janela atual será fechada usando a função window.close().</li>
+    </ol>
+    <img src="code.png" alt="">
+    <script>
+        // Exibe uma mensagem de saudação usando a função window.alert()
+        window.alert("Olá, mundo!, este é o meu segundo script em JS! Ele usa a função window.alert() para mostrar uma mensagem na tela!");
+    
+        // Solicita ao usuário que digite seu nome e sobrenome e armazena-os nas variáveis 'name' e 'nome2'
+        var name = window.prompt("Qual é o seu nome?");
+        var name2 = window.prompt("Qual é o seu sobrenome?");
+        // Exibe uma mensagem de saudação personalizada usando a função window.alert()
+        window.alert("Olá, " + name + " " + name2 + "! Seja bem-vindo(a) ao meu primeiro script em JS!");
+    
+        // Pergunta ao usuário se ele deseja visualizar o código fonte deste script
+        if (confirm("Você gostaria de ver o código fonte deste script?")) {
+            // Se o usuário clicar em 'OK', abre uma nova janela com o código fonte
+            window.alert("Claro! Vamos lá! " + name + " " + name2);
+            window.open("view-source:/Users/eltobrgs/Documents/Programaçao/curso-em-video-javascript/exercicios/exercicio1/index.html");
+        } 
+        else {
+            // Se o usuário clicar em 'Cancelar', fecha a janela
+            window.alert("Tudo bem! Até a próxima!");
+            window.close();
+        }
+    </script>
+</body>
+
+    
+</html>
