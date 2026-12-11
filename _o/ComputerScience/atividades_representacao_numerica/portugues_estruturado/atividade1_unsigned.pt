@@ -1,0 +1,126 @@
+{ ============================================================
+  ATIVIDADE 1 - INTEIROS SEM SINAL (Unsigned Integers)
+  ============================================================
+  - Conversão Decimal <-> Binário usando palavras de n bits
+  - Detecção de Overflow (apenas positivo, pois sem sinal)
+  - 4 casos de teste
+  ============================================================ }
+
+{ -------------------------------------------------------
+  FUNÇÃO decimal_para_binario
+  Entrada : decimal (INTEIRO SEM SINAL), n_bits (INTEIRO)
+  Saída   : binario (TEXTO), overflow (LÓGICO)
+  ------------------------------------------------------- }
+FUNÇÃO decimal_para_binario(decimal: INTEIRO_SEM_SINAL; n_bits: INTEIRO):
+        RETORNA (binario: TEXTO, overflow: LÓGICO)
+
+VARIÁVEIS
+    max_val  : INTEIRO_SEM_SINAL
+    i        : INTEIRO
+    binario  : VETOR[0..n_bits-1] DE CARACTERE
+    overflow : LÓGICO
+
+INÍCIO
+    max_val  <- (2 ^ n_bits) - 1
+    overflow <- (decimal > max_val)
+
+    SE overflow ENTÃO
+        decimal <- decimal E max_val    { trunca para n bits }
+    FIM_SE
+
+    { Preenche o vetor de bits da posição mais significativa para a menos }
+    PARA i DE (n_bits - 1) ATÉ 0 FAÇA
+        SE (decimal DESLOCAMENTO_DIREITA i) E 1 = 1 ENTÃO
+            binario[n_bits - 1 - i] <- '1'
+        SENÃO
+            binario[n_bits - 1 - i] <- '0'
+        FIM_SE
+    FIM_PARA
+
+    RETORNE (binario, overflow)
+FIM_FUNÇÃO
+
+
+{ -------------------------------------------------------
+  FUNÇÃO binario_para_decimal
+  Entrada : binario (TEXTO)
+  Saída   : resultado (INTEIRO_SEM_SINAL)
+  ------------------------------------------------------- }
+FUNÇÃO binario_para_decimal(binario: TEXTO): RETORNA INTEIRO_SEM_SINAL
+
+VARIÁVEIS
+    resultado : INTEIRO_SEM_SINAL
+    i         : INTEIRO
+    n_bits    : INTEIRO
+
+INÍCIO
+    resultado <- 0
+    n_bits    <- COMPRIMENTO(binario)
+
+    PARA i DE 0 ATÉ (n_bits - 1) FAÇA
+        resultado <- resultado * 2 + (binario[i] - '0')
+    FIM_PARA
+
+    RETORNE resultado
+FIM_FUNÇÃO
+
+
+{ -------------------------------------------------------
+  PROCEDIMENTO teste
+  Entrada : decimal (INTEIRO_SEM_SINAL), n_bits (INTEIRO)
+  ------------------------------------------------------- }
+PROCEDIMENTO teste(decimal: INTEIRO_SEM_SINAL; n_bits: INTEIRO)
+
+VARIÁVEIS
+    max_val  : INTEIRO_SEM_SINAL
+    binario  : TEXTO
+    overflow : LÓGICO
+
+INÍCIO
+    max_val <- (2 ^ n_bits) - 1
+
+    ESCREVA "┌─────────────────────────────────────────────┐"
+    ESCREVA "│ Teste: ", decimal, "  |  ", n_bits, " bits"
+    ESCREVA "│ Máximo representável: ", max_val
+
+    (binario, overflow) <- decimal_para_binario(decimal, n_bits)
+
+    SE overflow ENTÃO
+        ESCREVA "│ *** OVERFLOW POSITIVO detectado! ***"
+        ESCREVA "│ Valor original   : ", decimal, "  (excede o máximo ", max_val, ")"
+        ESCREVA "│ Bits truncados   : ", binario
+        ESCREVA "│ Valor resultante : ", binario_para_decimal(binario)
+    SENÃO
+        ESCREVA "│ Decimal -> Binário : ", decimal, "  ->  ", binario
+        ESCREVA "│ Binário -> Decimal : ", binario, "  ->  ", binario_para_decimal(binario)
+        ESCREVA "│ Sem overflow."
+    FIM_SE
+
+    ESCREVA "└─────────────────────────────────────────────┘"
+FIM_PROCEDIMENTO
+
+
+{ -------------------------------------------------------
+  ALGORITMO PRINCIPAL
+  ------------------------------------------------------- }
+ALGORITMO Atividade1_Unsigned
+
+INÍCIO
+    ESCREVA "╔══════════════════════════════════════════════╗"
+    ESCREVA "║    ATIVIDADE 1 — INTEIROS SEM SINAL          ║"
+    ESCREVA "║    Decimal <-> Binário  |  n bits            ║"
+    ESCREVA "╚══════════════════════════════════════════════╝"
+
+    { Caso 1: valor normal em 8 bits (sem overflow) }
+    teste(42, 8)
+
+    { Caso 2: valor máximo exato em 8 bits (sem overflow) }
+    teste(255, 8)
+
+    { Caso 3: overflow em 8 bits  (300 > 255) }
+    teste(300, 8)
+
+    { Caso 4: overflow em 4 bits  (20 > 15) }
+    teste(20, 4)
+
+FIM_ALGORITMO

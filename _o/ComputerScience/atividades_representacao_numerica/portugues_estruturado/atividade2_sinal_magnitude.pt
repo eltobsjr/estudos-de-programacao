@@ -1,0 +1,162 @@
+{ ============================================================
+  ATIVIDADE 2 - REPRESENTAÇÃO DE SINAL E MAGNITUDE
+  ============================================================
+  - Conversão Decimal <-> Binário usando palavras de n bits
+  - Bit mais significativo = sinal  (0 = positivo, 1 = negativo)
+  - Demais bits = magnitude do valor absoluto
+  - Detecção de Overflow positivo E negativo
+  - 4 casos de teste
+  ============================================================ }
+
+{ -------------------------------------------------------
+  FUNÇÃO decimal_para_sm
+  Entrada : decimal (INTEIRO), n_bits (INTEIRO)
+  Saída   : binario (TEXTO), overflow (INTEIRO)
+              overflow =  0 → sem overflow
+              overflow =  1 → overflow positivo
+              overflow = -1 → overflow negativo
+  Layout  : [sinal (1 bit)] [magnitude (n-1 bits)]
+  ------------------------------------------------------- }
+FUNÇÃO decimal_para_sm(decimal: INTEIRO; n_bits: INTEIRO):
+        RETORNA (binario: TEXTO, overflow: INTEIRO)
+
+VARIÁVEIS
+    sinal         : INTEIRO     { 0 = positivo, 1 = negativo }
+    magnitude     : INTEIRO
+    max_magnitude : INTEIRO
+    bits_magnitude: TEXTO
+    overflow      : INTEIRO
+    i             : INTEIRO
+
+INÍCIO
+    SE decimal < 0 ENTÃO
+        sinal     <- 1
+        magnitude <- -decimal
+    SENÃO
+        sinal     <- 0
+        magnitude <- decimal
+    FIM_SE
+
+    max_magnitude <- (2 ^ (n_bits - 1)) - 1    { máximo de n-1 bits }
+    overflow      <- 0
+
+    SE magnitude > max_magnitude ENTÃO
+        SE sinal = 1 ENTÃO
+            overflow <- -1
+        SENÃO
+            overflow <- 1
+        FIM_SE
+        magnitude <- magnitude E max_magnitude  { trunca }
+    FIM_SE
+
+    { Converte magnitude para (n-1) bits }
+    PARA i DE (n_bits - 2) ATÉ 0 FAÇA
+        SE (magnitude DESLOCAMENTO_DIREITA i) E 1 = 1 ENTÃO
+            bits_magnitude[n_bits - 2 - i] <- '1'
+        SENÃO
+            bits_magnitude[n_bits - 2 - i] <- '0'
+        FIM_SE
+    FIM_PARA
+
+    binario <- CONVERTER_PARA_TEXTO(sinal) + bits_magnitude
+
+    RETORNE (binario, overflow)
+FIM_FUNÇÃO
+
+
+{ -------------------------------------------------------
+  FUNÇÃO sm_para_decimal
+  Entrada : binario (TEXTO)
+  Saída   : resultado (INTEIRO)
+  ------------------------------------------------------- }
+FUNÇÃO sm_para_decimal(binario: TEXTO): RETORNA INTEIRO
+
+VARIÁVEIS
+    sinal     : INTEIRO
+    magnitude : INTEIRO
+    i         : INTEIRO
+    n_bits    : INTEIRO
+
+INÍCIO
+    n_bits    <- COMPRIMENTO(binario)
+    sinal     <- binario[0] - '0'
+    magnitude <- 0
+
+    PARA i DE 1 ATÉ (n_bits - 1) FAÇA
+        magnitude <- magnitude * 2 + (binario[i] - '0')
+    FIM_PARA
+
+    SE sinal = 1 ENTÃO
+        RETORNE -magnitude
+    SENÃO
+        RETORNE magnitude
+    FIM_SE
+FIM_FUNÇÃO
+
+
+{ -------------------------------------------------------
+  PROCEDIMENTO teste
+  Entrada : decimal (INTEIRO), n_bits (INTEIRO)
+  ------------------------------------------------------- }
+PROCEDIMENTO teste(decimal: INTEIRO; n_bits: INTEIRO)
+
+VARIÁVEIS
+    max_val  : INTEIRO
+    min_val  : INTEIRO
+    binario  : TEXTO
+    overflow : INTEIRO
+
+INÍCIO
+    max_val <- (2 ^ (n_bits - 1)) - 1
+    min_val <- -max_val                     { Sinal e Magnitude: simétrico }
+
+    ESCREVA "┌─────────────────────────────────────────────┐"
+    ESCREVA "│ Teste: ", decimal, "  |  ", n_bits, " bits  (Sinal e Magnitude)"
+    ESCREVA "│ Intervalo: [", min_val, ", ", max_val, "]"
+
+    (binario, overflow) <- decimal_para_sm(decimal, n_bits)
+
+    SE overflow > 0 ENTÃO
+        ESCREVA "│ *** OVERFLOW POSITIVO detectado! ***"
+        ESCREVA "│ Valor original   : ", decimal, "  (excede +", max_val, ")"
+        ESCREVA "│ Bits truncados   : ", binario
+        ESCREVA "│ Valor resultante : ", sm_para_decimal(binario)
+    SENÃO SE overflow < 0 ENTÃO
+        ESCREVA "│ *** OVERFLOW NEGATIVO detectado! ***"
+        ESCREVA "│ Valor original   : ", decimal, "  (excede ", min_val, ")"
+        ESCREVA "│ Bits truncados   : ", binario
+        ESCREVA "│ Valor resultante : ", sm_para_decimal(binario)
+    SENÃO
+        ESCREVA "│ Decimal -> S+M : ", decimal, "  ->  ", binario
+        ESCREVA "│ S+M -> Decimal : ", binario, "  ->  ", sm_para_decimal(binario)
+        ESCREVA "│ Sem overflow."
+    FIM_SE
+
+    ESCREVA "└─────────────────────────────────────────────┘"
+FIM_PROCEDIMENTO
+
+
+{ -------------------------------------------------------
+  ALGORITMO PRINCIPAL
+  ------------------------------------------------------- }
+ALGORITMO Atividade2_Sinal_Magnitude
+
+INÍCIO
+    ESCREVA "╔══════════════════════════════════════════════╗"
+    ESCREVA "║    ATIVIDADE 2 — SINAL E MAGNITUDE           ║"
+    ESCREVA "║    Decimal <-> Binário  |  n bits            ║"
+    ESCREVA "╚══════════════════════════════════════════════╝"
+
+    { Caso 1: positivo sem overflow — 8 bits, max=127 }
+    teste(25, 8)
+
+    { Caso 2: negativo sem overflow — 8 bits, min=-127 }
+    teste(-25, 8)
+
+    { Caso 3: overflow positivo — 200 > 127 em 8 bits }
+    teste(200, 8)
+
+    { Caso 4: overflow negativo — -200 < -127 em 8 bits }
+    teste(-200, 8)
+
+FIM_ALGORITMO
