@@ -9,11 +9,9 @@
 | `exemplo-001.py` |  | `learning-algorithms-in-PYTHON/Funçoes em python/testes/test_agrsandkwargs.py` |
 | `exemplo-002.py` | Seu código aqui | `learning-algorithms-in-PYTHON/Funçoes em python/testes/test_MAIN.PY` |
 | `exemplo-003.py` |  | `learning-algorithms-in-PYTHON/Funçoes em python/testes/test_mainfunc.py` |
-| `exemplo-004.py` | criando a lista adicionado numeros aleatorios | `learning-algorithms-in-PYTHON/Funçoes em python/testes/test_recursivefunc.py` |
 | `exemplo-005.py` | Função para calcular a soma de números em uma lista | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testcalcular_soma.py` |
 | `exemplo-006.py` | Função para calcular o tamanho de uma lista de números sem usar funções internas do Python | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testcalcular_tamanho_lista.py` |
 | `exemplo-007.py` | Função para calcular a área de um círculo | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testcirculo.py` |
-| `exemplo-008.py` | Verifica se o CPF tem 11 dígitos | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testcpfvalido.py` |
 | `exemplo-009.py` | Função para verificar se um número é ímpar | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testeh_impar.py` |
 | `exemplo-010.py` | Função para verificar se um número é o maior de uma lista | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testeh_o_maior.py` |
 | `exemplo-011.py` | Função para verificar se um número é o menor de uma lista | `learning-algorithms-in-PYTHON/Funçoes em python/testes/testeh_o_menor.py` |
